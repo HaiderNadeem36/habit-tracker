@@ -94,3 +94,44 @@ body {
     font-size: 2rem;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+.habit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.habit-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #dbe2ea;
+}
+
+.habit-card span {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.habit-card button {
+  border: none;
+  background-color: #dc2626;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}

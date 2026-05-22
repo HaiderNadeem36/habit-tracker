@@ -1,19 +1,19 @@
 ## 1. How to run
 
-1. Clone the repository
-git clone <your-repository-url>
+## 1. Clone the repository
+git clone https://github.com/HaiderNadeem36/habit-tracker.git
 
-2. Open the project folder
+## 2. Open the project folder
 cd habit-tracker
 
-3. Install dependencies
+## 3. Install dependencies
 npm install
 
-4. Start the development server
+## 4. Start the development server
 npm run dev
 
-5. Open in browser
-http://localhost:5173
+## 5. Open in browser
+## Go to http://localhost:5173
 The project was built using React and Vite.
 
 

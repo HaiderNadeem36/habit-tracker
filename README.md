@@ -1,16 +1,58 @@
-# React + Vite
+# Habit Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive single-page habit tracker built with React and Vite.
 
-Currently, two official plugins are available:
+Users can:
+- Add custom daily habits
+- Track weekly progress with checkmarks
+- Navigate between weeks
+- View streak counts for each week
+- Persist data across page reloads using localStorage
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Weekly habit tracking grid
+- Current day highlighting
+- Week navigation (previous, next, today)
+- Per-week streak calculation
+- Persistent habit and completion data
+- Responsive layout for desktop and mobile
+- Empty state for first-time users
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- Vite
+- CSS
+- date-fns
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run Locally
+
+1. Clone the repository
+git clone <your-repository-url>
+
+2. Open the project folder
+cd habit-tracker
+
+3. Install dependencies
+npm install
+
+4. Start the development server
+npm run dev
+5. Open in browser
+http://localhost:5173
+
+
+## Design Notes
+
+- The layout uses a grid structure so users can quickly scan habits across a week.
+- The current day is highlighted to improve orientation.
+- Habit progress is stored locally to preserve state after refresh.
+- Horizontal scrolling is enabled on smaller screens to keep the weekly grid readable.
+
+## Future Improvements
+
+- Improve keyboard accessibility further
+- Add edit/rename habit functionality
+- Add habit completion analytics and charts
+- Improve mobile scrolling experience for dense grids

@@ -34,7 +34,6 @@ Users can:
 
 ## Run Locally
 
-```bash
 # 1. Clone the repository
 git clone https://github.com/HaiderNadeem36/habit-tracker.git
 

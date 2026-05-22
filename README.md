@@ -28,20 +28,21 @@ Users can:
 
 ## Run Locally
 
-1. Clone the repository
-git clone <your-repository-url>
+# 1. Clone the repository
+git clone https://github.com/HaiderNadeem36/habit-tracker.git
 
-2. Open the project folder
+# 2. Open the project folder
 cd habit-tracker
 
-3. Install dependencies
+# 3. Install dependencies
 npm install
 
-4. Start the development server
+# 4. Start the development server
 npm run dev
-5. Open in browser
-http://localhost:5173
 
+# 5. Open in browser
+# Then open the following URL in your browser:
+http://localhost:5173
 
 ## Design Notes
 

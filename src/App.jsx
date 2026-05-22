@@ -12,29 +12,37 @@ function App() {
   const [habitInput, setHabitInput] = useState("");
 
   const [habits, setHabits] = useState(() => {
-    const savedHabits =
-      localStorage.getItem("habits");
-
-    return savedHabits
-      ? JSON.parse(savedHabits)
-      : [];
+    const savedHabits = localStorage.getItem("habits");
+    return savedHabits ? JSON.parse(savedHabits) : [];
   });
 
-  const weekStart = startOfWeek(new Date(), {
-    weekStartsOn: 1,
-  });
+  // WEEK STATE
+  const [currentWeekStart, setCurrentWeekStart] = useState(() => {
+  const savedWeek =
+    localStorage.getItem("currentWeekStart");
 
-  const weekDays = Array.from(
-    { length: 7 },
-    (_, index) => addDays(weekStart, index)
-  );
+  return savedWeek
+    ? new Date(savedWeek)
+    : startOfWeek(new Date(), {
+        weekStartsOn: 1,
+      });
+});
 
   useEffect(() => {
-    localStorage.setItem(
-      "habits",
-      JSON.stringify(habits)
-    );
+    localStorage.setItem("habits", JSON.stringify(habits));
   }, [habits]);
+
+  useEffect(() => {
+  localStorage.setItem(
+    "currentWeekStart",
+    currentWeekStart.toISOString()
+  );
+}, [currentWeekStart]);
+
+  // WEEK DAYS
+  const weekDays = Array.from({ length: 7 }, (_, index) =>
+    addDays(currentWeekStart, index)
+  );
 
   function handleAddHabit() {
     if (habitInput.trim() === "") return;
@@ -46,74 +54,67 @@ function App() {
     };
 
     setHabits([...habits, newHabit]);
-
     setHabitInput("");
   }
 
   function handleDeleteHabit(id) {
-    const updatedHabits = habits.filter(
-      (habit) => habit.id !== id
-    );
-
-    setHabits(updatedHabits);
+    setHabits(habits.filter((habit) => habit.id !== id));
   }
 
   function toggleDay(habitId, dateKey) {
-    const updatedHabits = habits.map(
-      (habit) => {
-        if (habit.id !== habitId)
-          return habit;
+    const updatedHabits = habits.map((habit) => {
+      if (habit.id !== habitId) return habit;
 
-        const updatedCompletedDays = {
-          ...habit.completedDays,
-        };
+      const updatedCompletedDays = { ...habit.completedDays };
 
-        if (
-          updatedCompletedDays[dateKey]
-        ) {
-          delete updatedCompletedDays[
-            dateKey
-          ];
-        } else {
-          updatedCompletedDays[
-            dateKey
-          ] = true;
-        }
-
-        return {
-          ...habit,
-          completedDays:
-            updatedCompletedDays,
-        };
+      if (updatedCompletedDays[dateKey]) {
+        delete updatedCompletedDays[dateKey];
+      } else {
+        updatedCompletedDays[dateKey] = true;
       }
-    );
+
+      return {
+        ...habit,
+        completedDays: updatedCompletedDays,
+      };
+    });
 
     setHabits(updatedHabits);
   }
 
-function calculateStreak(completedDays, weekStart) {
-  if (!completedDays) return 0;
+  // WEEK STREAK LOGIC
+  function calculateStreakForWeek(completedDays, weekDays) {
+    if (!completedDays) return 0;
 
-  let streak = 0;
+    let maxStreak = 0;
+    let currentStreak = 0;
 
-  const today = new Date();
+    for (let i = 0; i < weekDays.length; i++) {
+      const dateKey = format(weekDays[i], "yyyy-MM-dd");
 
-  let current = new Date(weekStart);
-
-  while (current <= today) {
-    const dateKey = format(current, "yyyy-MM-dd");
-
-    if (completedDays[dateKey]) {
-      streak++;
-    } else {
-      break; // IMPORTANT: break on first miss
+      if (completedDays[dateKey]) {
+        currentStreak++;
+        maxStreak = Math.max(maxStreak, currentStreak);
+      } else {
+        currentStreak = 0;
+      }
     }
 
-    current = addDays(current, 1);
+    return maxStreak;
   }
 
-  return streak;
-}
+  // NAVIGATION
+  function goPreviousWeek() {
+    setCurrentWeekStart((prev) => addDays(prev, -7));
+  }
+
+  function goNextWeek() {
+    setCurrentWeekStart((prev) => addDays(prev, 7));
+  }
+
+  function goToCurrentWeek() {
+    setCurrentWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }));
+  }
 
   return (
     <div className="app">
@@ -121,21 +122,16 @@ function calculateStreak(completedDays, weekStart) {
         <h1>Habit Tracker</h1>
 
         <div className="week-navigation">
-          <button>Previous</button>
+          <button onClick={goPreviousWeek}>Previous</button>
 
           <h2>
-            {format(
-              weekStart,
-              "MMM d"
-            )}{" "}
-            -{" "}
-            {format(
-              addDays(weekStart, 6),
-              "MMM d"
-            )}
+            {format(currentWeekStart, "MMM d")} -{" "}
+            {format(addDays(currentWeekStart, 6), "MMM d")}
           </h2>
 
-          <button>Next</button>
+          <button onClick={goNextWeek}>Next</button>
+
+          <button onClick={goToCurrentWeek}>Today</button>
         </div>
       </header>
 
@@ -144,106 +140,58 @@ function calculateStreak(completedDays, weekStart) {
           type="text"
           placeholder="Enter a habit..."
           value={habitInput}
-          onChange={(event) =>
-            setHabitInput(
-              event.target.value
-            )
-          }
+          onChange={(e) => setHabitInput(e.target.value)}
         />
 
-        <button onClick={handleAddHabit}>
-          Add Habit
-        </button>
+        <button onClick={handleAddHabit}>Add Habit</button>
       </section>
 
       {habits.length === 0 ? (
         <section className="empty-state">
           <h3>No habits yet</h3>
-
-          <p>
-            Add your first habit to
-            start tracking your streaks.
-          </p>
+          <p>Add your first habit to start tracking your streaks.</p>
         </section>
       ) : (
         <section className="habit-grid">
           <div className="grid-header">
-            <div className="habit-column-title">
-              Habit
-            </div>
+            <div className="habit-column-title">Habit</div>
 
             {weekDays.map((day) => (
               <div
                 key={format(day, "yyyy-MM-dd")}
                 className={`day-header ${
-                  isToday(day)
-                    ? "today-column"
-                    : ""
+                  isToday(day) ? "today-column" : ""
                 }`}
               >
-                <span>
-                  {format(day, "EEE")}
-                </span>
-
-                <strong>
-                  {format(day, "d")}
-                </strong>
+                <span>{format(day, "EEE")}</span>
+                <strong>{format(day, "d")}</strong>
               </div>
             ))}
 
-            <div className="streak-column-title">
-              Streak
-            </div>
+            <div className="streak-column-title">Streak</div>
           </div>
 
           {habits.map((habit) => (
-            <div
-              className="habit-row"
-              key={habit.id}
-            >
+            <div className="habit-row" key={habit.id}>
               <div className="habit-name">
                 <span>{habit.name}</span>
 
-                <button
-                  onClick={() =>
-                    handleDeleteHabit(
-                      habit.id
-                    )
-                  }
-                >
+                <button onClick={() => handleDeleteHabit(habit.id)}>
                   Delete
                 </button>
               </div>
 
               {weekDays.map((day) => {
-                const dateKey = format(
-                  day,
-                  "yyyy-MM-dd"
-                );
-
-                const completed =
-                  habit.completedDays[
-                    dateKey
-                  ];
+                const dateKey = format(day, "yyyy-MM-dd");
+                const completed = habit.completedDays[dateKey];
 
                 return (
                   <button
                     key={dateKey}
                     className={`day-cell ${
-                      completed
-                        ? "completed"
-                        : ""
-                    } ${
-                      isToday(day)
-                        ? "today-column"
-                        : ""
-                    }`}
-                    onClick={() =>
-                      toggleDay(
-                        habit.id,
-                        dateKey
-                      )
-                    }
+                      completed ? "completed" : ""
+                    } ${isToday(day) ? "today-column" : ""}`}
+                    onClick={() => toggleDay(habit.id, dateKey)}
                   >
                     {completed ? "✓" : ""}
                   </button>
@@ -251,7 +199,7 @@ function calculateStreak(completedDays, weekStart) {
               })}
 
               <div className="streak-count">
-                {calculateStreak(habit.completedDays, weekStart)}
+                {calculateStreakForWeek(habit.completedDays, weekDays)}
               </div>
             </div>
           ))}

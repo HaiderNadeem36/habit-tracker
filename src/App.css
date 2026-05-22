@@ -135,3 +135,139 @@ body {
   border-radius: 8px;
   cursor: pointer;
 }
+
+
+
+
+
+
+
+
+.habit-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.grid-header,
+.habit-row {
+  display: grid;
+  grid-template-columns:
+    220px repeat(7, 80px) 90px;
+
+  gap: 12px;
+  align-items: center;
+}
+
+.habit-column-title,
+.streak-column-title {
+  font-weight: bold;
+}
+
+.day-header {
+  background-color: white;
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+  border: 1px solid #dbe2ea;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  font-size: 0.95rem;
+}
+
+.habit-name {
+  background-color: white;
+  border-radius: 12px;
+  padding: 14px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 12px;
+
+  border: 1px solid #dbe2ea;
+}
+
+.habit-name span {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.habit-name button {
+  border: none;
+  background-color: #ef4444;
+  color: white;
+
+  padding: 8px 12px;
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 0.85rem;
+}
+
+.day-cell {
+  height: 70px;
+
+  border: 1px solid #dbe2ea;
+  background-color: white;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  font-size: 1.5rem;
+  font-weight: bold;
+
+  transition:
+    transform 0.15s ease,
+    background-color 0.2s ease;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-cell:hover {
+  transform: translateY(-2px);
+}
+
+.completed {
+  background-color: #22c55e;
+  color: white;
+  border: none;
+}
+
+.today-column {
+  border: 2px solid #2563eb !important;
+}
+
+.streak-count {
+  text-align: center;
+
+  font-weight: bold;
+
+  background-color: white;
+
+  border-radius: 12px;
+
+  padding: 18px 12px;
+
+  border: 1px solid #dbe2ea;
+}
+
+.habit-grid {
+  margin-top: 30px;
+}
+
+@media (max-width: 900px) {
+  .grid-header,
+  .habit-row {
+    min-width: 850px;
+  }
+}

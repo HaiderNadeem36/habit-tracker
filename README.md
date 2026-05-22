@@ -41,8 +41,7 @@ npm install
 npm run dev
 
 # 5. Open in browser
-# Then open the following URL in your browser:
-http://localhost:5173
+# Go to http://localhost:5173
 
 ## Design Notes
 

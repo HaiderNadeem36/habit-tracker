@@ -1,33 +1,40 @@
 # Habit Tracker
 
-A responsive single-page habit tracker built with React and Vite.
+A responsive single-page habit tracker built with **React** and **Vite**.
 
-Users can:
-- Add custom daily habits
-- Track weekly progress with checkmarks
-- Navigate between weeks
-- View streak counts for each week
-- Persist data across page reloads using localStorage
+Users can:  
+- Add custom daily habits  
+- Track weekly progress with checkmarks  
+- Navigate between weeks  
+- View streak counts for each week  
+- Persist data across page reloads using `localStorage`  
+
+---
 
 ## Features
 
-- Weekly habit tracking grid
-- Current day highlighting
-- Week navigation (previous, next, today)
-- Per-week streak calculation
-- Persistent habit and completion data
-- Responsive layout for desktop and mobile
-- Empty state for first-time users
+- Weekly habit tracking grid  
+- Current day highlighting  
+- Week navigation (previous, next, today)  
+- Per-week streak calculation  
+- Persistent habit and completion data  
+- Responsive layout for desktop and mobile  
+- Empty state for first-time users  
+
+---
 
 ## Tech Stack
 
-- React
-- Vite
-- CSS
-- date-fns
+- **React** – Frontend UI library  
+- **Vite** – Build tool and dev server  
+- **CSS** – Styling and responsiveness  
+- **date-fns** – Date manipulation for weeks, days, and streaks  
+
+---
 
 ## Run Locally
 
+```bash
 # 1. Clone the repository
 git clone https://github.com/HaiderNadeem36/habit-tracker.git
 
